@@ -1,10 +1,10 @@
 # Privacy policy
 
-**Soarcial** — last updated: 29 August 2026.
+**Soarcial** — last updated: 30 August 2026.
 
 ## Summary
 
-The extension collects nothing, transmits nothing and sells nothing. There is no server, no account and no telemetry. Everything it computes stays in `chrome.storage.local`, in your browser, and disappears when you uninstall the extension or click “Erase everything” in settings.
+Soarcial does not transmit user data. It processes and stores aggregated LinkedIn activity counts locally in the user's browser. There is no server, no account and no telemetry, and user data is never sold. Everything it computes stays in `chrome.storage.local` and disappears when you uninstall the extension or click “Erase everything” in settings.
 
 ## What is stored
 
