@@ -1,50 +1,54 @@
 # Privacy policy
 
-**Soarcial** — last updated: 30 August 2026.
+**Soarcial** · Last updated 17 December 2026 · Version 0.2.2
 
-## Summary
+## How Soarcial uses your data
 
-Soarcial does not transmit user data. It processes and stores aggregated LinkedIn activity counts locally in the user's browser. There is no server, no account and no telemetry, and user data is never sold. Everything it computes stays in `chrome.storage.local` and disappears when you uninstall the extension or click “Erase everything” in settings.
+Soarcial uses your LinkedIn activity to estimate your professional progress, suggest quests and display trends and streaks. The extension processes this information locally in Chrome. It requires no Soarcial account, sends no activity data to external servers and includes no advertising, analytics or telemetry. Soarcial does not sell or share your data or use it for credit or lending decisions.
 
-## What is stored
+## What the extension reads
 
-Locally, only aggregated counts of your own activity:
+On `https://www.linkedin.com/*`, Soarcial reads page content, URLs and interactions to identify the page you are viewing and measure your activity.
 
-- How many times per day you posted, commented, reacted, sent an invite, searched for people, opened profiles or sent a message — and how many minutes you were active.
-- The word count of your comments and the number of filters on your searches. The text itself is not stored.
-- Counts from your own profile: whether you have a photo, the length of your About section, number of skills, recommendations, followers, connections and pending invites.
-- The resulting daily estimates.
-- Which quests you explicitly marked as completed, stored by day or week.
+- **Profile and network.** Soarcial may read your displayed name to distinguish it from your headline. It checks your profile URL, visible profile sections and network totals to calculate profile and network metrics.
+- **Navigation and searches.** To avoid counting repeated visits and searches, Soarcial temporarily keeps visited profile identifiers and the most recent people search parameters in the tab’s memory. Reloading or closing the tab clears this information.
+- **Interactions.** Soarcial detects actions such as posting, commenting, reacting, sending an invitation or sending a message. It can read comment text to count words. It detects clicks, typing, touch gestures and scrolling in a visible, focused LinkedIn tab to count active minutes.
 
-## What is not stored
+## What Soarcial saves in Chrome
 
-- No name, photo, profile URL, job title or company for anyone — including you.
-- No text from posts, comments, messages or searches.
-- No identifier of who you interact with.
+Soarcial uses `chrome.storage.local` in your browser profile to save:
 
-Event metadata is restricted to numeric values in the source code, preventing text from entering that storage path.
+- Individual activity events with a timestamp, action type, numeric value and optional numeric flags, such as whether an invitation included a note.
+- Daily counts of posts, comments, reactions, searches, profile visits, messages, invitations and active minutes, plus measurements such as comment word counts and the number of search filters.
+- Timestamped profile and network measurements, including photo and banner presence, headline and About section lengths, skills, recommendations, followers, profile views, connections and pending invitations.
+- Daily score estimates, any available LinkedIn Social Selling Index readings and percentiles, and manual quest confirmations with timestamps.
+- Installation time, settings, data format version and diagnostic information about when page readers succeeded or failed.
 
-## Permissions and why each exists
+Soarcial does not save names, profile URLs, visited profile identifiers, photos, job titles, company names, search terms, post text, comment text, message contents, individual keys pressed or pointer coordinates in its activity history.
 
-| Permission | Use |
+## Retention and your controls
+
+- **21 calendar days** for individual activity events, including today.
+- **400 calendar days** for daily summaries, profile and network snapshots, estimates and dated quest confirmations, including today.
+- One-time quest confirmations, preferences, installation metadata and reader diagnostics remain until cleared, reset or replaced.
+
+Cleanup runs periodically while Chrome is running. It may be delayed while the browser is closed.
+
+In **Settings**, you can export a JSON backup, restore a backup or select **Erase everything** to clear local history. Restoring a backup replaces your current history and settings after confirmation. Uninstalling the extension removes its local storage. Exported files remain wherever you saved them until you delete them. If the extension stays active after you clear its data, it can record new activity.
+
+## Chrome permissions
+
+| Permission | Why Soarcial needs it |
 | --- | --- |
-| `storage` | Keep your counts and estimates in your own browser. |
-| `alarms` | Run daily aggregation and clean up data past its retention window. |
-| `sidePanel` | Show the same local dashboard beside LinkedIn while you work. |
-| `https://www.linkedin.com/*` | Read your own LinkedIn pages to count your activity. |
+| `storage` | Save events, summaries, settings and progress in this browser. |
+| `alarms` | Update daily totals, recalculate estimates and remove expired records. |
+| `sidePanel` | Display the dashboard beside LinkedIn. |
+| `https://www.linkedin.com/*` | Read LinkedIn pages and detect interactions for activity tracking. |
 
-The extension does **not** request `tabs`, `history` or `webNavigation`. It cannot see which sites you visit outside LinkedIn.
-
-## Retention
-
-Raw events are deleted after 21 days. Daily aggregates and estimates are deleted after 400 days. You can export a JSON backup or erase everything at any time from settings.
-
-## Third parties
-
-None. There is no analytics, CDN, external font or remotely loaded library. All executed code ships inside the extension package.
+Soarcial does not request access to Chrome’s browsing history or to pages outside www.linkedin.com.
 
 ## Contact
 
-For privacy questions or requests, [open an issue in this repository](https://github.com/Lucas-Fonzo/soarcial-privacy/issues).
+For privacy questions, [open a GitHub issue](https://github.com/Lucas-Fonzo/soarcial-privacy/issues). Issues are public. Please keep personal information and backup files private.
 
-This project is not affiliated with, sponsored by or endorsed by LinkedIn Corporation. “LinkedIn” and “Social Selling Index” are trademarks of LinkedIn Corporation.
+Soarcial is independent of LinkedIn Corporation. LinkedIn and Social Selling Index are trademarks of LinkedIn Corporation.
