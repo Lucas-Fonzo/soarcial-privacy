@@ -1,5 +1,7 @@
 # Privacy policy
 
+[Read the Soarcial privacy policy for Microsoft Edge](https://lucas-fonzo.github.io/soarcial-privacy/edge.html)
+
 **Soarcial** · Last updated 17 December 2026 · Version 0.2.2
 
 ## How Soarcial uses your data
